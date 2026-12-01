@@ -18,6 +18,7 @@ This documentation set synthesizes the official GNU Mach manual into a practical
 - Host Interface: `host-interface.md`
 - CoGWXP-OS9 Integration: `cogwxp-integration.md`
 - Harvey OS Feature Port: `harvey-features.md`
+- LLaMA Inference Port: `llama-inference.md`
 
 ## Diagram Conventions
 - Mermaid blocks are fenced as:

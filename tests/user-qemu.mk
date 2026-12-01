@@ -177,6 +177,21 @@ EXTRA_TEST_SRC =
 tests/module-boot-params: EXTRA_TEST_SRC = $(srcdir)/kern/boot_params.c
 tests/module-boot-params: $(srcdir)/kern/boot_params.c
 
+# The llama tests are almost entirely header code (tests/include/llama),
+# so rebuild them when a header changes.
+LLAMA_TEST_DEPS = \
+	$(srcdir)/tests/include/llama/lmath.h \
+	$(srcdir)/tests/include/llama/tensor.h \
+	$(srcdir)/tests/include/llama/gguf.h \
+	$(srcdir)/tests/include/llama/tokenizer.h \
+	$(srcdir)/tests/include/llama/sampler.h \
+	$(srcdir)/tests/include/llama/llama.h \
+	$(srcdir)/tests/include/llama/fixture.h \
+	$(srcdir)/tests/include/llama/expect.h \
+	$(srcdir)/tests/include/llama/hosted.h
+
+tests/module-llama-core tests/module-llama-model: $(LLAMA_TEST_DEPS)
+
 #
 # packaging of qemu bootable image and test runner
 #
@@ -288,7 +303,9 @@ USER_TESTS := \
 	tests/test-kernel-feature \
 	tests/test-cognitive \
 	tests/test-ninep \
-	tests/test-plan9util
+	tests/test-plan9util \
+	tests/test-llama-core \
+	tests/test-llama-model
 
 USER_TESTS_CLEAN = $(subst tests/,clean-,$(USER_TESTS))
 

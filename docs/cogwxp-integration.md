@@ -87,11 +87,14 @@ sequenceDiagram
 ### Why fixed-point arithmetic
 
 The test environment is `-ffreestanding -nolibc`: there is no float printf in
-`kern/printf.c` and no FPU state guarantee for freestanding user modules.
-Truth values are therefore fractions of `COG_TV_SCALE` (10000) with
-documented rounding (multiply rounds half up; revision truncates). Numeric
-compatibility with CoGWXP-OS9's floating-point implementation is explicitly
-not claimed; the rounding rules bound the divergence.
+`kern/printf.c` and no libm. Truth values are therefore fractions of
+`COG_TV_SCALE` (10000) with documented rounding (multiply rounds half up;
+revision truncates), which keeps every expected value exact and printable.
+Floating point itself does work in test modules: the llama port
+(`docs/llama-inference.md`) computes in doubles and brings its own math
+functions. Numeric compatibility with CoGWXP-OS9's floating-point
+implementation is explicitly not claimed; the rounding rules bound the
+divergence.
 
 ## 3. Concept Mapping
 

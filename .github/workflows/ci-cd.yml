@@ -440,6 +440,8 @@ jobs:
           "make run-cognitive:Cognitive primitives test"
           "make run-ninep:9P2000 codec test"
           "make run-plan9util:Plan 9 utilities test"
+          "make run-llama-core:LLaMA core test"
+          "make run-llama-model:LLaMA model test"
         )
         
         cd build-${{ matrix.arch }}
